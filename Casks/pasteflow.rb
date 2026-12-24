@@ -1,6 +1,6 @@
 cask "pasteflow" do
-  version "0.3.9"
-  sha256 "44691941cbd1d7da66a41277713b8fa783d2a3605b4e6df6c9efdddd13d3fca1"
+  version "0.3.10"
+  sha256 "5ed436e1cad4a6e30144751dbfa0232b28e53caa086af3593d3543aec741e345"
 
   url "https://pasteflow.ai/updates/PasteFlow-#{version}.zip"
   name "PasteFlow"
