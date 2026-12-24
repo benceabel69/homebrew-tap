@@ -1,0 +1,29 @@
+name: Install
+
+# Installs PasteFlow on a clean Mac the way the README says, checks it, and removes it again.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install
+        run: brew install --cask benceabel69/tap/pasteflow
+      - name: Check the app is notarized and complete
+        run: |
+          spctl --assess --type execute --verbose=4 /Applications/PasteFlow.app
+          codesign --verify --deep --strict /Applications/PasteFlow.app
+          plutil -extract CFBundleShortVersionString raw /Applications/PasteFlow.app/Contents/Info.plist
+      - name: Uninstall
+        run: |
+          brew uninstall --cask pasteflow
+          test ! -e /Applications/PasteFlow.app
